@@ -5,5 +5,5 @@ for _ in range(next(a)):
  t=[]
  for _ in range(next(a)):
   x=next(a);i=b(t,x);t[i:i+1]=[x]
- o+=str(len(t)),
+ o.append(str(len(t)))
 open('/output/'+n[:-2]+'out','w').write('\n'.join(o))
