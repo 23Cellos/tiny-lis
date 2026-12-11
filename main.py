@@ -1,27 +1,9 @@
-import os
-from bisect import bisect_left
-
-
-def lis_length(values):
-    tails = []
-    for value in values:
-        index = bisect_left(tails, value)
-        if index == len(tails):
-            tails.append(value)
-        else:
-            tails[index] = value
-    return len(tails)
-
-
-def main():
-    name = os.listdir("/input")[0]
-    numbers = iter(map(int, open("/input/" + name).read().split()))
-    answers = []
-    for _ in range(next(numbers)):
-        count = next(numbers)
-        answers.append(str(lis_length([next(numbers) for _ in range(count)])))
-    open("/output/" + name[:-2] + "out", "w").write("\n".join(answers))
-
-
-if __name__ == "__main__":
-    main()
+from bisect import bisect_left as b
+from os import listdir as l
+n=l('/input')[0];a=iter(map(int,open('/input/'+n).read().split()));o=[]
+for _ in range(next(a)):
+ t=[]
+ for _ in range(next(a)):
+  x=next(a);i=b(t,x);t[i:i+1]=[x]
+ o+=str(len(t)),
+open('/output/'+n[:-2]+'out','w').write('\n'.join(o))
